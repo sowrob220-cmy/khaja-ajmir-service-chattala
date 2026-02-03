@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চট্টলার সেবা কেন্দ্র - খাজা আজমীর কম্পিউটার</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #E2136E;
+            --nagad: #ED1C24;
+            --gold: #FFD700;
+            --light: #f8fafc;
+        }
+
+        body { font-family: 'Hind Siliguri', sans-serif; background: #e2e8f0; margin: 0; padding-bottom: 80px; }
+
+        /* Header & Logo */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://i.ibb.co/vYm6zP5/ajmir-bg.jpg');
+            background-size: cover; background-position: center;
+            color: white; padding: 40px 15px; text-align: center;
+            border-bottom: 4px solid var(--gold);
+            border-radius: 0 0 30px 30px;
+        }
+
+        .logo-box {
+            width: 100px; height: 100px; margin: 0 auto 15px;
+            border: 3px solid var(--gold); border-radius: 50%;
+            overflow: hidden; background: #fff;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .shop-info h1 { font-size: 26px; margin: 5px 0; color: var(--gold); }
+        .shop-info p { font-size: 16px; margin: 0; opacity: 0.9; }
+
+        /* Scrolling Notice */
+        .notice-board {
+            background: #1e293b; color: #fff;
+            padding: 8px 0; font-size: 14px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .container { max-width: 500px; margin: -30px auto 0; padding: 0 15px; }
+
+        /* Payment Card */
+        .payment-card {
+            background: #fff; border-radius: 20px; padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center;
+        }
+        .payment-card h3 { margin-top: 0; color: #334155; }
+        
+        .pay-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .pay-item {
+            padding: 12px; border-radius: 15px; color: white;
+            cursor: pointer; transition: 0.3s; position: relative;
+        }
+        .pay-item:active { transform: scale(0.95); }
+        .bkash { background: var(--secondary); }
+        .nagad { background: var(--nagad); }
+        .pay-item img { height: 30px; display: block; margin: 0 auto 5px; }
+
+        /* Service Grid */
+        .service-title { margin: 25px 0 15px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; }
+        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .s-box {
+            background: #fff; padding: 15px 5px; border-radius: 15px;
+            text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s; border: 1px solid #cbd5e1;
+        }
+        .s-box:hover { border-color: var(--secondary); background: #fff5f8; }
+        .s-box i { font-size: 24px; color: #334155; margin-bottom: 8px; }
+        .s-box p { font-size: 12px; margin: 0; font-weight: 600; }
+
+        /* Floating Buttons */
+        .floating-btns { position: fixed; bottom: 25px; left: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+        .float-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 22px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+        .float-wa { background: #25D366; }
+        .float-tg { background: #0088cc; }
+
+        /* Modal / OTP UI */
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; backdrop-filter: blur(5px); }
+        .modal-content { background:white; width:90%; max-width:350px; margin:100px auto; padding:25px; border-radius:25px; text-align:center; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; font-size: 16px; outline: none; }
+        input:focus { border-color: var(--secondary); }
+        .action-btn { background: var(--secondary); color: white; border: none; width: 100%; padding: 15px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-box">
+        <img src="https://i.ibb.co/99Z5qYm/ajmir-logo.jpg" alt="আজমীর শরীফ">
+    </div>
+    <div class="shop-info">
+        <h1>চট্টলার সেবা কেন্দ্র</h1>
+        <p>খাজা আজমীর কম্পিউটার এন্ড প্রিন্টার্স</p>
+        <p style="font-size: 13px; color: var(--gold); margin-top: 5px;">প্রোপাইটর: মোহাম্মদ শহীদুল আলম সৌরভ</p>
+    </div>
+</header>
+
+<div class="notice-board">
+    <marquee behavior="scroll" direction="left">
+        সবুজ বাতি জ্বলে থাকলে সার্ভিস সচল আছে... যেকোনো সমস্যায় সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন... রাত ১০টার পর অর্ডার করলে পরদিন সকালে ডেলিভারি পাবেন।
+    </marquee>
+</div>
+
+<div class="container">
+    <div class="payment-card">
+        <h3>অটো রিচার্জ (বিকাশ/নগদ)</h3>
+        <p style="font-size: 12px; color: #64748b;">পেমেন্ট সম্পূর্ণ হলে ৩ মিনিটে ব্যালেন্স অ্যাড হবে</p>
+        <div class="pay-btns">
+            <div class="pay-item bkash" onclick="openPay('bKash')">
+                <img src="https://daffodilvarsity.edu.bd/images/bkash-logo.png" alt="bKash">
+                <span>01806730271</span>
+            </div>
+            <div class="pay-item nagad" onclick="openPay('Nagad')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Nagad_Logo.svg/1200px-Nagad_Logo.svg.png" alt="Nagad">
+                <span>01806730271</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="service-title">
+        <span>আমাদের সেবাসমূহ</span>
+        <span style="color: green; font-size: 12px;"><i class="fas fa-circle"></i> Online</span>
+    </div>
+
+    <div class="service-grid">
+        <div class="s-box"><i class="fas fa-server"></i><p>সার্ভার কপি</p></div>
+        <div class="s-box"><i class="fas fa-id-card"></i><p>স্মার্ট কার্ড</p></div>
+        <div class="s-box"><i class="fas fa-file-alt"></i><p>জন্মনিবন্ধন</p></div>
+        <div class="s-box"><i class="fas fa-fingerprint"></i><p>বায়োমেট্রিক</p></div>
+        <div class="s-box"><i class="fas fa-map-marker-alt"></i><p>লোকেশন</p></div>
+        <div class="s-box"><i class="fas fa-passport"></i><p>পাসপোর্ট</p></div>
+        <div class="s-box"><i class="fas fa-phone-alt"></i><p>সিম সার্ভিস</p></div>
+        <div class="s-box"><i class="fas fa-graduation-cap"></i><p>রেজাল্ট</p></div>
+        <div class="s-box"><i class="fas fa-user-shield"></i><p>পুলিশ ক্লিয়ারেন্স</p></div>
+    </div>
+</div>
+
+<div class="floating-btns">
+    <a href="https://wa.me/8801806730271" class="float-btn float-wa"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://t.me/your_telegram" class="float-btn float-tg"><i class="fab fa-telegram-plane"></i></a>
+</div>
+
+<div id="payModal" class="modal">
+    <div class="modal-content">
+        <div id="step1">
+            <img id="mLogo" src="" width="120">
+            <h2 id="mTitle" style="margin: 10px 0;">বিকাশ পেমেন্ট</h2>
+            <p>আপনার ১১ ডিজিটের মোবাইল নাম্বার দিন</p>
+            <input type="number" id="uPhone" placeholder="01XXXXXXXXX">
+            <button class="action-btn" id="mBtn" onclick="goToOTP()">পরবর্তী ধাপ</button>
+        </div>
+        <div id="step2" style="display:none;">
+            <h2>OTP ভেরিফিকেশন</h2>
+            <p>আপনার ফোনে পাঠানো কোডটি লিখুন</p>
+            <input type="text" id="uOtp" placeholder="৬ ডিজিটের কোড">
+            <button class="action-btn" style="background: #28a745;" onclick="done()">নিশ্চিত করুন</button>
+        </div>
+        <p onclick="closePay()" style="margin-top:20px; color:red; cursor:pointer;">বাতিল করুন</p>
+    </div>
+</div>
+
+<script>
+    function openPay(m) {
+        document.getElementById('payModal').style.display = 'block';
+        let logo = document.getElementById('mLogo');
+        let btn = document.getElementById('mBtn');
+        document.getElementById('mTitle').innerText = m + " পেমেন্ট";
+        
+        if(m === 'bKash') {
+            logo.src = "https://daffodilvarsity.edu.bd/images/bkash-logo.png";
+            btn.style.backgroundColor = "#E2136E";
+        } else {
+            logo.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Nagad_Logo.svg/1200px-Nagad_Logo.svg.png";
+            btn.style.backgroundColor = "#ED1C24";
+        }
+    }
+
+    function goToOTP() {
+        if(document.getElementById('uPhone').value.length < 11) {
+            alert("সঠিক নাম্বার দিন!"); return;
+        }
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+    }
+
+    function done() {
+        alert("আপনার পেমেন্ট রিকোয়েস্ট সফল হয়েছে! ৩ মিনিটের মধ্যে ব্যালেন্স যোগ হবে।");
+        closePay();
+    }
+
+    function closePay() {
+        document.getElementById('payModal').style.display = 'none';
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+    }
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চট্টলার সেবা কেন্দ্র - সৌরভ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #0f172a; color: white; margin: 0; padding-bottom: 50px; }
+        header { background: linear-gradient(45deg, #1e293b, #334155); padding: 30px 15px; text-align: center; border-bottom: 3px solid #fbbf24; border-radius: 0 0 25px 25px; }
+        .logo { width: 80px; height: 80px; border-radius: 50%; border: 2px solid #fbbf24; margin-bottom: 10px; }
+        .notice { background: #fbbf24; color: #000; padding: 5px; font-weight: bold; font-size: 14px; }
+        .container { padding: 15px; max-width: 500px; margin: auto; }
+        .card { background: #1e293b; border-radius: 15px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); margin-top: -30px; text-align: center; }
+        .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .pay-item { padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid #334155; }
+        .bkash { background: #d1005e; }
+        .nagad { background: #f7941d; }
+        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        .s-box { background: #334155; padding: 15px 5px; border-radius: 12px; text-align: center; transition: 0.3s; }
+        .s-box:hover { background: #fbbf24; color: #000; }
+        .s-box i { font-size: 24px; margin-bottom: 5px; display: block; }
+        .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="notice">
+    <marquee>খাজা আজমীর কম্পিউটার এন্ড প্রিন্টার্স-এ স্বাগতম! সকল অটো সেবা এখন সচল।</marquee>
+</div>
+
+<header>
+    <img src="https://i.ibb.co/99Z5qYm/ajmir-logo.jpg" class="logo">
+    <h1 style="margin:0; font-size: 24px; color: #fbbf24;">চট্টলার সেবা কেন্দ্র</h1>
+    <p style="margin:5px 0 0; opacity: 0.8;">প্রোপাইটর: মোহাম্মদ শহীদুল আলম সৌরভ</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3 style="margin:0;">অটোমেটিক পেমেন্ট</h3>
+        <p style="font-size: 12px; opacity: 0.7;">নিচের বাটনে ক্লিক করে রিচার্জ করুন</p>
+        <div class="pay-grid">
+            <div class="pay-item bkash" onclick="alert('বিকাশ পেমেন্ট গেটওয়ে ওপেন হচ্ছে...')">
+                <img src="https://daffodilvarsity.edu.bd/images/bkash-logo.png" width="40"><br>বিকাশ
+            </div>
+            <div class="pay-item nagad" onclick="alert('নগদ পেমেন্ট গেটওয়ে ওপেন হচ্ছে...')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Nagad_Logo.svg/1200px-Nagad_Logo.svg.png" width="40"><br>নগদ
+            </div>
+        </div>
+    </div>
+
+    <h2 style="font-size: 18px; margin-top: 30px; border-left: 4px solid #fbbf24; padding-left: 10px;">সার্ভিস ক্যাটাগরি</h2>
+    <div class="service-grid">
+        <div class="s-box"><i class="fas fa-server"></i>সার্ভার কপি</div>
+        <div class="s-box"><i class="fas fa-id-card"></i>স্মার্ট কার্ড</div>
+        <div class="s-box"><i class="fas fa-baby"></i>জন্মনিবন্ধন</div>
+        <div class="s-box"><i class="fas fa-fingerprint"></i>বায়োমেট্রিক</div>
+        <div class="s-box"><i class="fas fa-passport"></i>পাসপোর্ট</div>
+        <div class="s-box"><i class="fas fa-map-marker-alt"></i>লোকেশন</div>
+    </div>
+</div>
+
+<a href="https://wa.me/8801806730271" class="wa-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html><div class="notice-board">
+    <marquee>সার্ভার বর্তমানে সচল আছে। প্রতিদিন রাত ১০টা থেকে সকাল ৮টা পর্যন্ত সকল সেবা বন্ধ থাকে। ধন্যবাদ 💚</marquee>
+</div><div class="floating-chat">
+    <a href="https://wa.me/8801806730271" class="wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://t.me/your_telegram_id" class="tg" target="_blank">
+        <i class="fab fa-telegram-plane"></i>
+    </a>
+</div><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চট্টলার সেবা কেন্দ্র - খাজা আজমীর কম্পিউটার</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #E2136E;
+            --nagad: #ED1C24;
+            --gold: #FFD700;
+            --light: #f8fafc;
+        }
+
+        body { font-family: 'Hind Siliguri', sans-serif; background: #e2e8f0; margin: 0; padding-bottom: 80px; }
+
+        /* Header & Logo */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://i.ibb.co/vYm6zP5/ajmir-bg.jpg');
+            background-size: cover; background-position: center;
+            color: white; padding: 40px 15px; text-align: center;
+            border-bottom: 4px solid var(--gold);
+            border-radius: 0 0 30px 30px;
+        }
+
+        .logo-box {
+            width: 100px; height: 100px; margin: 0 auto 15px;
+            border: 3px solid var(--gold); border-radius: 50%;
+            overflow: hidden; background: #fff;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .shop-info h1 { font-size: 26px; margin: 5px 0; color: var(--gold); }
+        .shop-info p { font-size: 16px; margin: 0; opacity: 0.9; }
+
+        /* Scrolling Notice */
+        .notice-board {
+            background: #1e293b; color: #fff;
+            padding: 8px 0; font-size: 14px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .container { max-width: 500px; margin: -30px auto 0; padding: 0 15px; }
+
+        /* Payment Card */
+        .payment-card {
+            background: #fff; border-radius: 20px; padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center;
+        }
+        .payment-card h3 { margin-top: 0; color: #334155; }
+        
+        .pay-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .pay-item {
+            padding: 12px; border-radius: 15px; color: white;
+            cursor: pointer; transition: 0.3s; position: relative;
+        }
+        .pay-item:active { transform: scale(0.95); }
+        .bkash { background: var(--secondary); }
+        .nagad { background: var(--nagad); }
+        .pay-item img { height: 30px; display: block; margin: 0 auto 5px; }
+
+        /* Service Grid */
+        .service-title { margin: 25px 0 15px; font-weight: 700; color: #1e293b; display: flex; justify-content: space-between; }
+        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .s-box {
+            background: #fff; padding: 15px 5px; border-radius: 15px;
+            text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s; border: 1px solid #cbd5e1;
+        }
+        .s-box:hover { border-color: var(--secondary); background: #fff5f8; }
+        .s-box i { font-size: 24px; color: #334155; margin-bottom: 8px; }
+        .s-box p { font-size: 12px; margin: 0; font-weight: 600; }
+
+        /* Floating Buttons */
+        .floating-btns { position: fixed; bottom: 25px; left: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 100; }
+        .float-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 22px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+        .float-wa { background: #25D366; }
+        .float-tg { background: #0088cc; }
+
+        /* Modal / OTP UI */
+        .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; backdrop-filter: blur(5px); }
+        .modal-content { background:white; width:90%; max-width:350px; margin:100px auto; padding:25px; border-radius:25px; text-align:center; }
+        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #e2e8f0; border-radius: 12px; box-sizing: border-box; font-size: 16px; outline: none; }
+        input:focus { border-color: var(--secondary); }
+        .action-btn { background: var(--secondary); color: white; border: none; width: 100%; padding: 15px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-box">
+        <img src="https://i.ibb.co/99Z5qYm/ajmir-logo.jpg" alt="আজমীর শরীফ">
+    </div>
+    <div class="shop-info">
+        <h1>চট্টলার সেবা কেন্দ্র</h1>
+        <p>খাজা আজমীর কম্পিউটার এন্ড প্রিন্টার্স</p>
+        <p style="font-size: 13px; color: var(--gold); margin-top: 5px;">প্রোপাইটর: মোহাম্মদ শহীদুল আলম সৌরভ</p>
+    </div>
+</header>
+
+<div class="notice-board">
+    <marquee behavior="scroll" direction="left">
+        সবুজ বাতি জ্বলে থাকলে সার্ভিস সচল আছে... যেকোনো সমস্যায় সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন... রাত ১০টার পর অর্ডার করলে পরদিন সকালে ডেলিভারি পাবেন।
+    </marquee>
+</div>
+
+<div class="container">
+    <div class="payment-card">
+        <h3>অটো রিচার্জ (বিকাশ/নগদ)</h3>
+        <p style="font-size: 12px; color: #64748b;">পেমেন্ট সম্পূর্ণ হলে ৩ মিনিটে ব্যালেন্স অ্যাড হবে</p>
+        <div class="pay-btns">
+            <div class="pay-item bkash" onclick="openPay('bKash')">
+                <img src="https://daffodilvarsity.edu.bd/images/bkash-logo.png" alt="bKash">
+                <span>01806730271</span>
+            </div>
+            <div class="pay-item nagad" onclick="openPay('Nagad')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Nagad_Logo.svg/1200px-Nagad_Logo.svg.png" alt="Nagad">
+                <span>01806730271</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="service-title">
+        <span>আমাদের সেবাসমূহ</span>
+        <span style="color: green; font-size: 12px;"><i class="fas fa-circle"></i> Online</span>
+    </div>
+
+    <div class="service-grid">
+        <div class="s-box"><i class="fas fa-server"></i><p>সার্ভার কপি</p></div>
+        <div class="s-box"><i class="fas fa-id-card"></i><p>স্মার্ট কার্ড</p></div>
+        <div class="s-box"><i class="fas fa-file-alt"></i><p>জন্মনিবন্ধন</p></div>
+        <div class="s-box"><i class="fas fa-fingerprint"></i><p>বায়োমেট্রিক</p></div>
+        <div class="s-box"><i class="fas fa-map-marker-alt"></i><p>লোকেশন</p></div>
+        <div class="s-box"><i class="fas fa-passport"></i><p>পাসপোর্ট</p></div>
+        <div class="s-box"><i class="fas fa-phone-alt"></i><p>সিম সার্ভিস</p></div>
+        <div class="s-box"><i class="fas fa-graduation-cap"></i><p>রেজাল্ট</p></div>
+        <div class="s-box"><i class="fas fa-user-shield"></i><p>পুলিশ ক্লিয়ারেন্স</p></div>
+    </div>
+</div>
+
+<div class="floating-btns">
+    <a href="https://wa.me/8801806730271" class="float-btn float-wa"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://t.me/your_telegram" class="float-btn float-tg"><i class="fab fa-telegram-plane"></i></a>
+</div>
+
+<div id="payModal" class="modal">
+    <div class="modal-content">
+        <div id="step1">
+            <img id="mLogo" src="" width="120">
+            <h2 id="mTitle" style="margin: 10px 0;">বিকাশ পেমেন্ট</h2>
+            <p>আপনার ১১ ডিজিটের মোবাইল নাম্বার দিন</p>
+            <input type="number" id="uPhone" placeholder="01XXXXXXXXX">
+            <button class="action-btn" id="mBtn" onclick="goToOTP()">পরবর্তী ধাপ</button>
+        </div>
+        <div id="step2" style="display:none;">
+            <h2>OTP ভেরিফিকেশন</h2>
+            <p>আপনার ফোনে পাঠানো কোডটি লিখুন</p>
+            <input type="text" id="uOtp" placeholder="৬ ডিজিটের কোড">
+            <button class="action-btn" style="background: #28a745;" onclick="done()">নিশ্চিত করুন</button>
+        </div>
+        <p onclick="closePay()" style="margin-top:20px; color:red; cursor:pointer;">বাতিল করুন</p>
+    </div>
+</div>
+
+<script>
+    function openPay(m) {
+        document.getElementById('payModal').style.display = 'block';
+        let logo = document.getElementById('mLogo');
+        let btn = document.getElementById('mBtn');
+        document.getElementById('mTitle').innerText = m + " পেমেন্ট";
+        
+        if(m === 'bKash') {
+            logo.src = "https://daffodilvarsity.edu.bd/images/bkash-logo.png";
+            btn.style.backgroundColor = "#E2136E";
+        } else {
+            logo.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Nagad_Logo.svg/1200px-Nagad_Logo.svg.png";
+            btn.style.backgroundColor = "#ED1C24";
+        }
+    }
+
+    function goToOTP() {
+        if(document.getElementById('uPhone').value.length < 11) {
+            alert("সঠিক নাম্বার দিন!"); return;
+        }
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+    }
+
+    function done() {
+        alert("আপনার পেমেন্ট রিকোয়েস্ট সফল হয়েছে! ৩ মিনিটের মধ্যে ব্যালেন্স যোগ হবে।");
+        closePay();
+    }
+
+    function closePay() {
+        document.getElementById('payModal').style.display = 'none';
+        document.getElementById('step1').style.display = 'block';
+        document.getElementById('step2').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
